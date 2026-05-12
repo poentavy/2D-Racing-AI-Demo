@@ -47,18 +47,18 @@ namespace TopDownRace
         {
             m_Cars = new GameObject[4];
 
-            GameObject playerCar = Instantiate(m_PlayerCarPrefab);
-            playerCar.transform.position = RaceTrackControl.m_Main.m_StartPositions[0].position;
-            playerCar.transform.rotation = RaceTrackControl.m_Main.m_StartPositions[0].rotation;
-            m_Cars[0] = playerCar;
+            //GameObject playerCar = Instantiate(m_PlayerCarPrefab);
+            //playerCar.transform.position = RaceTrackControl.m_Main.m_StartPositions[0].position;
+            //playerCar.transform.rotation = RaceTrackControl.m_Main.m_StartPositions[0].rotation;
+            //m_Cars[0] = playerCar;
 
-            for (int i = 1; i < 4; i++)
-            {
-                GameObject rivalCar = Instantiate(m_RivalCarPrefab);
-                rivalCar.transform.position = RaceTrackControl.m_Main.m_StartPositions[i].position;
-                rivalCar.transform.rotation = RaceTrackControl.m_Main.m_StartPositions[i].rotation;
-                m_Cars[i] = rivalCar;
-            }
+            //for (int i = 1; i < 4; i++)
+            //{
+            //    GameObject rivalCar = Instantiate(m_RivalCarPrefab);
+            //    rivalCar.transform.position = RaceTrackControl.m_Main.m_StartPositions[i].position;
+            //    rivalCar.transform.rotation = RaceTrackControl.m_Main.m_StartPositions[i].rotation;
+            //    m_Cars[i] = rivalCar;
+            //}
 
             m_PlayerPosition = 0;
 
@@ -69,18 +69,18 @@ namespace TopDownRace
         // Update is called once per frame
         void Update()
         {
-            int position = 0;
-            int playerPoint = m_FinishedLaps * RaceTrackControl.m_Main.m_Checkpoints.Length + PlayerCar.m_Current.m_CurrentCheckpoint;
-            for (int i = 1; i < 4; i++)
-            {
-                int rivalPoint = m_Cars[i].GetComponent<Rivals>().m_FinishedLaps * RaceTrackControl.m_Main.m_Checkpoints.Length + m_Cars[i].GetComponent<Rivals>().m_WaypointsCounter;
-                if (playerPoint < rivalPoint)
-                {
-                    position++;
-                }
-            }
+            //int position = 0;
+            //int playerPoint = m_FinishedLaps * RaceTrackControl.m_Main.m_Checkpoints.Length + PlayerCar.m_Current.m_CurrentCheckpoint;
+            //for (int i = 1; i < 4; i++)
+            //{
+            //    int rivalPoint = m_Cars[i].GetComponent<Rivals>().m_FinishedLaps * RaceTrackControl.m_Main.m_Checkpoints.Length + m_Cars[i].GetComponent<Rivals>().m_WaypointsCounter;
+            //    if (playerPoint < rivalPoint)
+            //    {
+            //        position++;
+            //    }
+            //}
 
-            m_PlayerPosition = position;
+            //m_PlayerPosition = position;
         }
 
         public bool PlayerLapEndCheck()

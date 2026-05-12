@@ -33,7 +33,18 @@ namespace TopDownRace
         public LayerMask wallLayer;
         private float steering = 0f;
         private Transform currentTargetCoin = null;
+        private bool hasDNAInjected = false;
 
+
+        public void InjectDNA(float sLen, float bStr, float bDist, float cAngle, float grd)
+        {
+            sensorLength = sLen;
+            brakingStrength = bStr;
+            brakingDistanceThreshold = bDist;
+            corneringAngleThreshold = cAngle;
+            greed = grd;
+            hasDNAInjected = true;
+        }
 
         void Start()
         {
@@ -42,11 +53,14 @@ namespace TopDownRace
             carPhysics = GetComponent<CarPhysics>();
 
 
+            if (!hasDNAInjected)
+            {
                 sensorLength = Random.Range(15f, 30f);
                 brakingStrength = Random.Range(0.0f, 0.7f);
                 brakingDistanceThreshold = Random.Range(10f, 30f);
                 corneringAngleThreshold = Random.Range(15f, 35f);
                 greed = Random.Range(0.1f, 1.0f);
+            }
         }
 
         void Update()
@@ -190,16 +204,27 @@ namespace TopDownRace
                 case AIState.CollectingCoin: ExecuteCollectingCoin(delta); break;
             }
 
+            if (Mathf.Abs(delta) > 90f)
+            {
+                fitnessScore -= carPhysics.m_Body.velocity.magnitude * Time.deltaTime * 5f;
+            }
+
             if (currentState != AIState.AvoidingWall)
             {
                 fitnessScore += carPhysics.m_Body.velocity.magnitude * Time.deltaTime * 2f;
+            }
+            float speed = carPhysics.m_Body.velocity.magnitude;
+
+            if (speed > 15f && Mathf.Abs(delta) > 40f)
+            {
+                fitnessScore -= 1f;
             }
         }
 
         private void ExecuteAvoidingWall()
         {
             // when avoiding a wall, we want to steer away from it and not accelerate to give the car more control
-            carPhysics.m_InputAccelerate = 0f;
+            carPhysics.m_InputAccelerate = 0.6f;
             carPhysics.m_InputSteer = steering;
         }
 
@@ -248,7 +273,7 @@ namespace TopDownRace
         {
             if (collider.CompareTag("Coin"))
             {
-                fitnessScore += 300f;
+                fitnessScore += 400f;
                 Destroy(collider.gameObject);
                 if (CoinSpawner.Instance != null) { CoinSpawner.Instance.CoinCollected(); }
             }
@@ -256,13 +281,13 @@ namespace TopDownRace
 
         void OnCollisionStay2D(Collision2D collision)
         {
-            fitnessScore -= 5f;
+            fitnessScore -= 300f;
             collisionsCount++;
         }
 
         void OnCollisionEnter2D(Collision2D collision)
         {
-            fitnessScore -= 500f;
+            fitnessScore -= 400f;
         }
     }
 }
