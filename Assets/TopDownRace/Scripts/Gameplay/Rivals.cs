@@ -35,7 +35,6 @@ namespace TopDownRace
         private Transform currentTargetCoin = null;
         private bool hasDNAInjected = false;
 
-
         public void InjectDNA(float sLen, float bStr, float bDist, float cAngle, float grd)
         {
             sensorLength = sLen;
@@ -77,12 +76,13 @@ namespace TopDownRace
         {
             bool isWallTooClose = CheckWallSensors();
             currentTargetCoin = LookForCoins(20f);
+            float currentSpeed = carPhysics.m_Body.velocity.magnitude;
 
             if (currentTargetCoin != null)
             {
                 if (isWallTooClose)
                 {
-                    if (greed > 0.75f) { currentState = AIState.CollectingCoin; return; }
+                    if (greed > 0.75f && currentSpeed < 15f) { currentState = AIState.CollectingCoin; return; }
                     else { currentState = AIState.AvoidingWall; return; }
                 }
                 else { currentState = AIState.CollectingCoin; return; }
@@ -97,7 +97,7 @@ namespace TopDownRace
             float angleToWaypoint = Mathf.Abs(Vector3.SignedAngle(movementDirection.normalized, transform.right, Vector3.forward));
 
             // decide whether to corner or cruise based on the angle to the waypoint and distance
-            if (angleToWaypoint > corneringAngleThreshold && distanceToWaypoint < brakingDistanceThreshold)
+            if (angleToWaypoint > corneringAngleThreshold && distanceToWaypoint < brakingDistanceThreshold && currentSpeed > 10f)
             {
                 currentState = AIState.Cornering;
             }
